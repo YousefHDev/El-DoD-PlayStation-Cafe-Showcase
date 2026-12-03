@@ -1,96 +1,116 @@
 <div align="center">
   <img src="assets/project-logo.png" alt="El-DoD PlayStation Café logo" width="160">
 
-  # El-DoD PlayStation Café
+<div align="center">
 
-  A production management system for a real PlayStation café, built to run the day-to-day
-  operations of a working venue: station sessions, orders, invoicing, cash tracking,
-  end-of-day reporting, and offline resilience — all on a local network with optional
-  restricted remote access.
+# 🎮 El-DoD PlayStation Café
 
-  This repository is a **technical showcase** documenting the system's architecture,
-  engineering decisions, and reliability mechanisms. It contains documentation and
-  screenshots only — no application source code.
+**A production management system for a real PlayStation café — built to run the day-to-day operations of a working venue.**
+
+Station sessions · Orders · Invoicing · Cash tracking · End-of-day reporting · Offline resilience
+
+[![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
+[![Express 5](https://img.shields.io/badge/Express%205-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
+[![Socket.IO](https://img.shields.io/badge/Socket.IO-010101?style=for-the-badge&logo=socket.io&logoColor=white)](https://socket.io/)
+[![PWA](https://img.shields.io/badge/PWA-5A0FC8?style=for-the-badge&logo=pwa&logoColor=white)](https://web.dev/progressive-web-apps/)
+
+> ⚠️ **Technical Showcase Only** — This repository contains documentation and screenshots only. **No application source code is published here.**
+
 </div>
 
-## Contents
+---
 
-- [The problem](#the-problem)
-- [Key features](#key-features)
-- [Screenshots](#screenshots)
-- [Technology stack](#technology-stack)
-- [Architecture](#architecture)
-- [Database overview](#database-overview)
-- [Engineering highlights](#engineering-highlights)
-- [Reliability and recovery](#reliability-and-recovery)
-- [Security and access control](#security-and-access-control)
-- [Testing and quality](#testing-and-quality)
-- [Deployment overview](#deployment-overview)
-- [Limitations and scope](#limitations-and-scope)
-- [Documentation](#documentation)
-- [Author](#author)
+## 📖 Overview
 
-## The problem
+A production management system for a real PlayStation café, built to run the day-to-day operations of a working venue: station sessions, orders, invoicing, cash tracking, end-of-day reporting, and offline resilience — all on a local network with optional restricted remote access.
 
-Running a PlayStation café means tracking time-based billing across many stations,
-selling food and drinks, printing Arabic receipts, reconciling cash at the end of
-every business day, and keeping the whole operation running even when the internet
-or power goes out. Generic POS software does not model station sessions or survive
-local outages; spreadsheets do not scale to a live multi-station floor.
+This repository is a **technical showcase** documenting the system's architecture, engineering decisions, and reliability mechanisms.
 
-El-DoD was built as a purpose-fit system for exactly this environment.
+---
 
-## Key features
+## 📑 Table of Contents
 
-- **Station management** — seven canonical PS5 stations with automatic numbering
-  for any additional stations.
-- **Session lifecycle** — start, pause/adjust, and end timed sessions with
-  single-player and multiplayer pricing.
-- **Products, orders, and invoices** — drink/food catalog, order management, and
-  sequentially numbered invoices with Arabic receipts.
-- **Cash payment tracking** — cash-only payment recording per order/invoice.
-- **Business-day management** — explicit opening and closing of the business day
-  with closing validation.
-- **Revenue and operational reports** — per-day revenue, session, and station
-  reporting.
-- **Power outage handling** — recorded outages with automatic session-time
-  adjustment.
-- **Runtime health and recovery** — heartbeat/lease monitoring with recovery
-  controls.
-- **Real-time updates** — Socket.IO pushes keep station boards and dashboards live.
-- **Progressive Web App** — installable, fast-loading client usable on LAN devices.
-- **LAN-first deployment** — full read/write operation on the local network;
-  authorized remote access is read-only.
+- [The Problem](#-the-problem)
+- [Key Features](#-key-features)
+- [Screenshots](#-screenshots)
+- [Technology Stack](#-technology-stack)
+- [Architecture](#-architecture)
+- [Database Overview](#-database-overview)
+- [Engineering Highlights](#-engineering-highlights)
+- [Reliability & Recovery](#-reliability--recovery)
+- [Security & Access Control](#-security--access-control)
+- [Testing & Quality](#-testing--quality)
+- [Deployment Overview](#-deployment-overview)
+- [Limitations & Scope](#-limitations--scope)
+- [Documentation](#-documentation)
+- [Author](#-author)
 
-## Screenshots
+---
 
-| Stations overview | Invoicing |
-|---|---|
+## 🎯 The Problem
+
+Running a PlayStation café means tracking time-based billing across many stations, selling food and drinks, printing Arabic receipts, reconciling cash at the end of every business day, and keeping the whole operation running even when the internet or power goes out.
+
+Generic POS software does not model station sessions or survive local outages; spreadsheets do not scale to a live multi-station floor.
+
+**El-DoD was built as a purpose-fit system for exactly this environment.**
+
+---
+
+## ✨ Key Features
+
+| Feature | Description |
+| :--- | :--- |
+| 🕹️ **Station Management** | Seven canonical PS5 stations with automatic numbering for any additional stations. |
+| ⏱️ **Session Lifecycle** | Start, pause/adjust, and end timed sessions with single-player and multiplayer pricing. |
+| 🧾 **Products, Orders & Invoices** | Drink/food catalog, order management, and sequentially numbered invoices with Arabic receipts. |
+| 💵 **Cash Payment Tracking** | Cash-only payment recording per order/invoice. |
+| 📅 **Business-Day Management** | Explicit opening and closing of the business day with closing validation. |
+| 📊 **Revenue & Operational Reports** | Per-day revenue, session, and station reporting. |
+| ⚡ **Power Outage Handling** | Recorded outages with automatic session-time adjustment. |
+| ❤️ **Runtime Health & Recovery** | Heartbeat/lease monitoring with recovery controls. |
+| 🔄 **Real-Time Updates** | Socket.IO pushes keep station boards and dashboards live. |
+| 📱 **Progressive Web App** | Installable, fast-loading client usable on LAN devices. |
+| 🌐 **LAN-First Deployment** | Full read/write operation on the local network; authorized remote access is read-only. |
+
+---
+
+## 📸 Screenshots
+
+### Stations Overview & Invoicing
+
+| Stations Overview | Invoicing |
+| :---: | :---: |
 | ![Stations overview](screenshots/stations-overview.jpg) | ![Invoices](screenshots/invoices.jpg) |
 | Live station board with session status and pricing | Sequentially numbered invoices with totals |
 
-| Operational reports | Mobile PWA |
-|---|---|
+### Operational Reports & Mobile PWA
+
+| Operational Reports | Mobile PWA |
+| :---: | :---: |
 | ![Reports](screenshots/reports.jpg) | ![Mobile PWA](screenshots/mobile-pwa.jpg) |
 | Revenue and session reporting for the business day | Installable PWA on a phone over the LAN |
 
-## Technology stack
+---
+
+## 🛠 Technology Stack
 
 | Layer | Technology |
-|---|---|
-| Runtime | Node.js |
-| API | Express 5, REST |
-| Database | MongoDB replica set with Mongoose 9 |
-| Real-time | Socket.IO |
-| Auth | JWT with scrypt password hashing |
-| Client | Progressive Web App (vanilla JS, service worker) |
-| Hashing/crypto | Node.js `crypto` (scrypt) |
+| :--- | :--- |
+| **Runtime** | Node.js |
+| **API** | Express 5, REST |
+| **Database** | MongoDB replica set with Mongoose 9 |
+| **Real-Time** | Socket.IO |
+| **Auth** | JWT with scrypt password hashing |
+| **Client** | Progressive Web App (vanilla JS, service worker) |
+| **Hashing / Crypto** | Node.js `crypto` (scrypt) |
 
-## Architecture
+---
 
-The system is a single Node.js process serving a REST API, a Socket.IO real-time
-channel, and the PWA static client, backed by MongoDB. It is designed to run
-unattended on a LAN host with a service supervisor.
+## 🏗 Architecture
+
+The system is a single Node.js process serving a REST API, a Socket.IO real-time channel, and the PWA static client, backed by MongoDB. It is designed to run unattended on a LAN host with a service supervisor.
 
 ```mermaid
 flowchart LR
@@ -117,93 +137,93 @@ flowchart LR
     F --> I
     F --> G --> J
     H --> F
-```
+Full diagrams:
 
-Full diagrams: [system architecture](architecture/system-architecture.mmd) ·
-[request lifecycle](architecture/request-lifecycle.mmd) ·
-[business workflow](architecture/business-workflow.mmd)
+System Architecture
 
-## Database overview
+Request Lifecycle
 
-Fifteen collections model the domain: `User`, `Station`, `Session`, `Product`,
-`Order`, `Invoice`, `Payment`, `PowerOutage`, `BusinessDay`, `AuditLog`,
-`OutboxEvent`, `Settings`, `Counter`, `IdempotencyKey`, and `RuntimeStates`.
+Business Workflow
 
-Details: [database design](docs/database-design.md)
+🗄 Database Overview
+Fifteen collections model the domain:
 
-## Engineering highlights
+User · Station · Session · Product · Order · Invoice · Payment · PowerOutage · BusinessDay · AuditLog · OutboxEvent · Settings · Counter · IdempotencyKey · RuntimeStates
 
-- **Idempotent API operations** — `IdempotencyKey` records make retried
-  mutations (crucial on flaky LAN connections) safe.
-- **Runtime lease & heartbeat** — the supervisor renews a lease; loss of heartbeat
-  triggers recovery instead of silent corruption.
-- **Power outage compensation** — `PowerOutage` records plus session-time
-  adjustment keep billing fair when electricity drops mid-session.
-- **Whole-EGP monetary policy** — money is stored in integer EGP with defined
-  rounding for derived values, eliminating floating-point errors in totals.
-- **Business-day integrity** — explicit open/close with validation prevents
-  sessions leaking across days and keeps reports consistent.
-- **Historical financial preservation** — settled invoices and payments are never
-  mutated retroactively.
-- **Outbox pattern** — `OutboxEvent` decouples side effects from the request path.
+📄 Details: Database Design
 
-Details: [backend engineering](docs/backend-engineering.md) ·
-[reliability and recovery](docs/reliability-and-recovery.md)
+⚙️ Engineering Highlights
+🔁 Idempotent API Operations — IdempotencyKey records make retried mutations (crucial on flaky LAN connections) safe.
 
-## Reliability and recovery
+❤️ Runtime Lease & Heartbeat — The supervisor renews a lease; loss of heartbeat triggers recovery instead of silent corruption.
 
-The system is built to run unattended: health heartbeats, lease-based supervision,
-idempotent writes, an event outbox for recoverable side effects, and explicit
-recovery workflows. See [reliability and recovery](docs/reliability-and-recovery.md).
+⚡ Power Outage Compensation — PowerOutage records plus session-time adjustment keep billing fair when electricity drops mid-session.
 
-## Security and access control
+💰 Whole-EGP Monetary Policy — Money is stored in integer EGP with defined rounding for derived values, eliminating floating-point errors in totals.
 
-- JWT authentication with short-lived tokens and role-based authorization.
-- scrypt password hashing (memory-hard, no plaintext or fast-hash passwords).
-- LAN-first network model; LAN clients have full write access while remote
-  access is restricted to authorized, read-only viewing.
-- `AuditLog` records sensitive operations for accountability.
+📅 Business-Day Integrity — Explicit open/close with validation prevents sessions leaking across days and keeps reports consistent.
 
-Details: [security and access control](docs/security-and-access-control.md)
+🏦 Historical Financial Preservation — Settled invoices and payments are never mutated retroactively.
 
-## Testing and quality
+📤 Outbox Pattern — OutboxEvent decouples side effects from the request path.
 
-Automated tests cover the service layer, session lifecycle, invoicing math, and
-idempotency behavior; see [testing and quality](docs/testing-and-quality.md).
+📄 Details: Backend Engineering · Reliability and Recovery
 
-## Deployment overview
+🛡 Reliability & Recovery
+The system is built to run unattended: health heartbeats, lease-based supervision, idempotent writes, an event outbox for recoverable side effects, and explicit recovery workflows.
 
-Runs as a Windows service on the café LAN host, serving the PWA over the local
-network with restricted remote access. See [deployment overview](docs/deployment-overview.md).
+📄 Details: Reliability and Recovery
 
-## Limitations and scope
+🔐 Security & Access Control
+🔑 JWT authentication with short-lived tokens and role-based authorization.
 
-- Single-venue deployment; not a multi-tenant SaaS.
-- Cash payments only — no card/online payment integration.
-- LAN-first design; remote access is deliberately read-only, not internet-facing.
-- No source code is published here — this is a documentation showcase.
+🔒 scrypt password hashing (memory-hard, no plaintext or fast-hash passwords).
 
-## Documentation
+🌐 LAN-first network model; LAN clients have full write access while remote access is restricted to authorized, read-only viewing.
 
-| Document | Contents |
-|---|---|
-| [Project overview](docs/project-overview.md) | Goals, scope, and users |
-| [System architecture](docs/system-architecture.md) | Components and request flow |
-| [Database design](docs/database-design.md) | Collections, models, relationships |
-| [Backend engineering](docs/backend-engineering.md) | API design and engineering decisions |
-| [Reliability and recovery](docs/reliability-and-recovery.md) | Health, leases, outages, recovery |
-| [Security and access control](docs/security-and-access-control.md) | AuthN/AuthZ and audit |
-| [Testing and quality](docs/testing-and-quality.md) | Test strategy and tooling |
-| [Deployment overview](docs/deployment-overview.md) | Runtime and operations |
+📝 AuditLog records sensitive operations for accountability.
 
-## Author
+📄 Details: Security and Access Control
 
-**Yousef Hesham** — Backend-focused Full Stack JavaScript developer, Cairo, Egypt.
+🧪 Testing & Quality
+Automated tests cover the service layer, session lifecycle, invoicing math, and idempotency behavior.
 
-- Portfolio: [github.com/YousefHDev](https://github.com/YousefHDev)
-- LinkedIn: [linkedin.com/in/yousef-hesham-416863319](https://www.linkedin.com/in/yousef-hesham-416863319)
+📄 Details: Testing and Quality
 
----
+🚀 Deployment Overview
+Runs as a Windows service on the café LAN host, serving the PWA over the local network with restricted remote access.
 
+📄 Details: Deployment Overview
+
+⚠️ Limitations & Scope
+🏢 Single-venue deployment; not a multi-tenant SaaS.
+
+💵 Cash payments only — no card/online payment integration.
+
+🌐 LAN-first design; remote access is deliberately read-only, not internet-facing.
+
+📄 No source code is published here — this is a documentation showcase.
+
+📚 Documentation
+Document	Contents
+Project Overview	Goals, scope, and users
+System Architecture	Components and request flow
+Database Design	Collections, models, relationships
+Backend Engineering	API design and engineering decisions
+Reliability and Recovery	Health, leases, outages, recovery
+Security and Access Control	AuthN/AuthZ and audit
+Testing and Quality	Test strategy and tooling
+Deployment Overview	Runtime and operations
+👤 Author
+Yousef Hesham — Backend-focused Full Stack JavaScript Developer, Cairo, Egypt.
+
+https://img.shields.io/badge/GitHub-YousefHDev-181717?style=for-the-badge&logo=github
+https://img.shields.io/badge/LinkedIn-Yousef%20Hesham-0A66C2?style=for-the-badge&logo=linkedin
+https://img.shields.io/badge/Portfolio-Live-000000?style=for-the-badge&logo=vercel
+
+<div align="center">
+© Yousef Hesham. All rights reserved.
+
+</div> ```
 *Screenshots show real production data from the café's live system, published with
 operator approval.*
