@@ -201,7 +201,7 @@ network with restricted remote access. See [deployment overview](docs/deployment
 **Yousef Hesham** — Backend-focused Full Stack JavaScript developer, Cairo, Egypt.
 
 - Portfolio: [github.com/YousefHDev](https://github.com/YousefHDev)
-- LinkedIn: [linkedin.com/in/yousefhesham](https://www.linkedin.com/in/yousefhesham)
+- LinkedIn: [linkedin.com/in/yousef-hesham-416863319](https://www.linkedin.com/in/yousef-hesham-416863319)
 
 ---
 
