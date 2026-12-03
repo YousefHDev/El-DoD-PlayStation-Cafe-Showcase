@@ -1,0 +1,30 @@
+sequenceDiagram
+    autonumber
+    participant C as Client (PWA)
+    participant MW as Auth middleware
+    participant API as Express API
+    participant SVC as Service layer
+    participant DB as MongoDB
+    participant RT as Socket.IO
+    participant OUT as Outbox processor
+
+    C->>MW: HTTP request + JWT
+    MW->>MW: verify signature, expiry, role
+    MW->>API: authorized request
+    API->>SVC: dispatch domain operation
+
+    alt Mutating & retryable
+        SVC->>DB: lookup IdempotencyKey
+        DB-->>SVC: existing response? → replay & stop
+    end
+
+    SVC->>DB: write state change + OutboxEvent
+    DB-->>SVC: committed
+    SVC->>DB: write OutboxEvent (same logical step)
+    SVC->>RT: emit domain event
+    RT-->>C: push update to all clients
+    SVC-->>C: HTTP response
+
+    OUT->>DB: poll pending OutboxEvents
+    OUT->>OUT: process side effect (receipt, fan-out)
+    OUT->>DB: mark event processed

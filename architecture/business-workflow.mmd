@@ -1,0 +1,20 @@
+flowchart LR
+    subgraph Day["Business day lifecycle"]
+        OPEN["Open BusinessDay"] --> SESS["Station sessions<br/>start · adjust · end"]
+        SESS --> ORD["Orders & products"]
+        ORD --> INV["Invoices<br/>(atomic Counter numbering)"]
+        INV --> PAY["Cash payments"]
+        PAY --> REP["Reports<br/>revenue · sessions · stations"]
+        REP --> CLOSE{"Close BusinessDay<br/>validation"}
+        CLOSE -->|"unsettled sessions/invoices"| BLOCK["Block close<br/>resolve first"]
+        CLOSE -->|"all settled"| DONE["Day closed<br/>immutable record"]
+    end
+
+    subgraph Events["Cross-cutting events"]
+        PO["PowerOutage recorded"] -->|"adjust open sessions"| SESS
+        HB["Heartbeat / lease"] -.->|"supervise"| SESS
+        IDEM["IdempotencyKey"] -.->|"safe retries"| SESS
+        AUD["AuditLog"] -.->|"record sensitive ops"| INV
+    end
+
+    BLOCK --> SESS

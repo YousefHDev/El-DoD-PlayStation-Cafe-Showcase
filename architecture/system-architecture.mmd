@@ -1,0 +1,36 @@
+flowchart TB
+    subgraph Clients["Clients (LAN)"]
+        R["Reception desktop<br/>(PWA)"]
+        T["Station tablets"]
+        M["Staff phones<br/>(installable PWA)"]
+    end
+
+    subgraph Host["Application host — Windows service"]
+        direction TB
+        PWA["PWA static client<br/>+ service worker"]
+        MW["AuthN/AuthZ middleware<br/>JWT + roles"]
+        API["Express 5 REST API"]
+        SVC["Service layer<br/>pricing · sessions · invoicing · day lifecycle"]
+        IDEM["Idempotency layer<br/>(IdempotencyKey)"]
+        OUT["Outbox processor<br/>(OutboxEvent)"]
+        RT["Socket.IO gateway"]
+        HEALTH["Runtime health monitor<br/>lease + heartbeat (RuntimeStates)"]
+    end
+
+    DB[("MongoDB replica set<br/>15 collections")]
+    SUP["Supervisor / NSSM"]
+
+    R & T & M -->|"REST calls"| MW
+    R & T & M -->|"WebSocket"| RT
+    MW --> API --> SVC
+    SVC --> IDEM
+    SVC --> OUT
+    SVC --> DB
+    OUT --> DB
+    OUT --> RT
+    RT --> R & T & M
+    SVC --> RT
+    HEALTH -->|"lease / heartbeat"| SVC
+    HEALTH --> DB
+    SUP -->|"start / restart"| Host
+    PWA -.->|"served to"| Clients
