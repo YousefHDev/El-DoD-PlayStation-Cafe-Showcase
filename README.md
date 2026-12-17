@@ -137,91 +137,111 @@ flowchart LR
     F --> I
     F --> G --> J
     H --> F
-Full diagrams:
+```
 
-System Architecture
+**Full diagrams:**
 
-Request Lifecycle
+- [System Architecture](architecture/system-architecture.mmd)
+- [Request Lifecycle](architecture/request-lifecycle.mmd)
+- [Business Workflow](architecture/business-workflow.mmd)
 
-Business Workflow
+---
 
-🗄 Database Overview
+## 🗄 Database Overview
+
 Fifteen collections model the domain:
 
-User · Station · Session · Product · Order · Invoice · Payment · PowerOutage · BusinessDay · AuditLog · OutboxEvent · Settings · Counter · IdempotencyKey · RuntimeStates
+`User` · `Station` · `Session` · `Product` · `Order` · `Invoice` · `Payment` · `PowerOutage` · `BusinessDay` · `AuditLog` · `OutboxEvent` · `Settings` · `Counter` · `IdempotencyKey` · `RuntimeStates`
 
-📄 Details: Database Design
+📄 **Details:** [Database Design](docs/database-design.md)
 
-⚙️ Engineering Highlights
-🔁 Idempotent API Operations — IdempotencyKey records make retried mutations (crucial on flaky LAN connections) safe.
+---
 
-❤️ Runtime Lease & Heartbeat — The supervisor renews a lease; loss of heartbeat triggers recovery instead of silent corruption.
+## ⚙️ Engineering Highlights
 
-⚡ Power Outage Compensation — PowerOutage records plus session-time adjustment keep billing fair when electricity drops mid-session.
+- 🔁 **Idempotent API Operations** — `IdempotencyKey` records make retried mutations (crucial on flaky LAN connections) safe.
+- ❤️ **Runtime Lease & Heartbeat** — The supervisor renews a lease; loss of heartbeat triggers recovery instead of silent corruption.
+- ⚡ **Power Outage Compensation** — `PowerOutage` records plus session-time adjustment keep billing fair when electricity drops mid-session.
+- 💰 **Whole-EGP Monetary Policy** — Money is stored in integer EGP with defined rounding for derived values, eliminating floating-point errors in totals.
+- 📅 **Business-Day Integrity** — Explicit open/close with validation prevents sessions leaking across days and keeps reports consistent.
+- 🏦 **Historical Financial Preservation** — Settled invoices and payments are never mutated retroactively.
+- 📤 **Outbox Pattern** — `OutboxEvent` decouples side effects from the request path.
 
-💰 Whole-EGP Monetary Policy — Money is stored in integer EGP with defined rounding for derived values, eliminating floating-point errors in totals.
+📄 **Details:** [Backend Engineering](docs/backend-engineering.md) · [Reliability and Recovery](docs/reliability-and-recovery.md)
 
-📅 Business-Day Integrity — Explicit open/close with validation prevents sessions leaking across days and keeps reports consistent.
+---
 
-🏦 Historical Financial Preservation — Settled invoices and payments are never mutated retroactively.
+## 🛡 Reliability & Recovery
 
-📤 Outbox Pattern — OutboxEvent decouples side effects from the request path.
-
-📄 Details: Backend Engineering · Reliability and Recovery
-
-🛡 Reliability & Recovery
 The system is built to run unattended: health heartbeats, lease-based supervision, idempotent writes, an event outbox for recoverable side effects, and explicit recovery workflows.
 
-📄 Details: Reliability and Recovery
+📄 **Details:** [Reliability and Recovery](docs/reliability-and-recovery.md)
 
-🔐 Security & Access Control
-🔑 JWT authentication with short-lived tokens and role-based authorization.
+---
 
-🔒 scrypt password hashing (memory-hard, no plaintext or fast-hash passwords).
+## 🔐 Security & Access Control
 
-🌐 LAN-first network model; LAN clients have full write access while remote access is restricted to authorized, read-only viewing.
+- 🔑 JWT authentication with short-lived tokens and role-based authorization.
+- 🔒 scrypt password hashing (memory-hard, no plaintext or fast-hash passwords).
+- 🌐 LAN-first network model; LAN clients have full write access while remote access is restricted to authorized, read-only viewing.
+- 📝 `AuditLog` records sensitive operations for accountability.
 
-📝 AuditLog records sensitive operations for accountability.
+📄 **Details:** [Security and Access Control](docs/security-and-access-control.md)
 
-📄 Details: Security and Access Control
+---
 
-🧪 Testing & Quality
+## 🧪 Testing & Quality
+
 Automated tests cover the service layer, session lifecycle, invoicing math, and idempotency behavior.
 
-📄 Details: Testing and Quality
+📄 **Details:** [Testing and Quality](docs/testing-and-quality.md)
 
-🚀 Deployment Overview
-Runs as a Windows service on the café LAN host, serving the PWA over the local network with restricted remote access.
+---
 
-📄 Details: Deployment Overview
+## 🚀 Deployment Overview
 
-⚠️ Limitations & Scope
-🏢 Single-venue deployment; not a multi-tenant SaaS.
+Runs as a **Windows service** on the café LAN host, serving the PWA over the local network with restricted remote access.
 
-💵 Cash payments only — no card/online payment integration.
+📄 **Details:** [Deployment Overview](docs/deployment-overview.md)
 
-🌐 LAN-first design; remote access is deliberately read-only, not internet-facing.
+---
 
-📄 No source code is published here — this is a documentation showcase.
+## ⚠️ Limitations & Scope
 
-📚 Documentation
-Document	Contents
-Project Overview	Goals, scope, and users
-System Architecture	Components and request flow
-Database Design	Collections, models, relationships
-Backend Engineering	API design and engineering decisions
-Reliability and Recovery	Health, leases, outages, recovery
-Security and Access Control	AuthN/AuthZ and audit
-Testing and Quality	Test strategy and tooling
-Deployment Overview	Runtime and operations
-👤 Author
-Yousef Hesham — Backend-focused Full Stack JavaScript Developer, Cairo, Egypt.
+- 🏢 Single-venue deployment; **not** a multi-tenant SaaS.
+- 💵 Cash payments only — no card/online payment integration.
+- 🌐 LAN-first design; remote access is deliberately read-only, not internet-facing.
+- 📄 No source code is published here — this is a documentation showcase.
 
-https://img.shields.io/badge/GitHub-YousefHDev-181717?style=for-the-badge&logo=github
-https://img.shields.io/badge/LinkedIn-Yousef%20Hesham-0A66C2?style=for-the-badge&logo=linkedin
-https://img.shields.io/badge/Portfolio-Live-000000?style=for-the-badge&logo=vercel
+---
+
+## 📚 Documentation
+
+| Document | Contents |
+| :--- | :--- |
+| [Project Overview](docs/project-overview.md) | Goals, scope, and users |
+| [System Architecture](docs/system-architecture.md) | Components and request flow |
+| [Database Design](docs/database-design.md) | Collections, models, relationships |
+| [Backend Engineering](docs/backend-engineering.md) | API design and engineering decisions |
+| [Reliability and Recovery](docs/reliability-and-recovery.md) | Health, leases, outages, recovery |
+| [Security and Access Control](docs/security-and-access-control.md) | AuthN/AuthZ and audit |
+| [Testing and Quality](docs/testing-and-quality.md) | Test strategy and tooling |
+| [Deployment Overview](docs/deployment-overview.md) | Runtime and operations |
+
+---
+
+## 👤 Author
+
+**Yousef Hesham** — Backend-focused Full Stack JavaScript Developer, Cairo, Egypt.
+
+[![GitHub](https://img.shields.io/badge/GitHub-YousefHDev-181717?style=for-the-badge&logo=github)](https://github.com/YousefHDev)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Yousef%20Hesham-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/yousef-hesham-416863319)
+[![Portfolio](https://img.shields.io/badge/Portfolio-Live-000000?style=for-the-badge&logo=vercel)](https://yousefheshamportfolio.vercel.app)
+
+---
 
 <div align="center">
+
 © Yousef Hesham. All rights reserved.
 
-</div> ```
+</div>
