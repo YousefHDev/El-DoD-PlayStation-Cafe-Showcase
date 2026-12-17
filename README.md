@@ -225,5 +225,3 @@ https://img.shields.io/badge/Portfolio-Live-000000?style=for-the-badge&logo=verc
 © Yousef Hesham. All rights reserved.
 
 </div> ```
-*Screenshots show real production data from the café's live system, published with
-operator approval.*
